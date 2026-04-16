@@ -1,0 +1,68 @@
+Build a professional web-based Urdu book reader application in Replit with the following complete specifications:
+
+PROJECT OVERVIEW:
+Create a web application that displays chapters and sections from a JSON file containing Urdu text. The app should provide a clean, minimal reading interface with full RTL (right-to-left) support for Urdu language. The application will have three main pages: Home (chapters list), Sections (sections list for selected chapter), and Reader (full content display).
+
+TECHNOLOGY STACK:
+Use Node.js with Express.js for the backend, HTML5/CSS3/JavaScript for frontend. No frameworks required - vanilla JavaScript is preferred. Support all modern browsers (Chrome, Firefox, Safari, Edge). The application will be hosted on Replit.
+
+DATA FORMAT AND STRUCTURE:
+The application will work with JSON files from the Urdu Book JSON Generator. The JSON structure is: { "chapters": [ { "title": "Chapter Name", "sections": [ { "title": "Section Name", "content": "Full Urdu text..." } ] } ] }. The application should be able to load this JSON either from a file upload, from a sample JSON included in the application, or from the API endpoint at https://3000-ios8a7ugz5w4e46xrb603-3cd2e11d.us2.manus.computer/api/books.
+
+APPLICATION STRUCTURE - THREE MAIN PAGES:
+
+HOME PAGE (Route: /):
+Display a welcome header with "Urdu Book Reader" title and the book title from JSON. Show a list of all chapters in card-based layout. Each chapter card displays the chapter title in RTL (right-to-left) alignment, the number of sections, and is clickable to navigate to the sections page. The header has an emerald background (#064E3B) with white text. Chapter cards have white background with 8px border radius, dark gray text (#1F2937), and hover effect with slight shadow increase. Background color is cream (#FFFBF7).
+
+SECTIONS PAGE (Route: /chapter/:id):
+Display a header with back button (← symbol) and chapter title in RTL alignment. The header has emerald background with white text. Show a list of all sections for the selected chapter. Each section item displays the section title in RTL alignment and is clickable to navigate to the reader page. Include hover effects on section items. Implement back button to return to home page.
+
+READER PAGE (Route: /chapter/:id/section/:sectionId):
+Display a header with back button and section title in RTL alignment. Include a navigation bar showing current chapter and section numbers (e.g., "Chapter 1 / Section 2") with Previous and Next buttons. The main content area displays the full section content in scrollable format. Content is displayed in RTL alignment with Noto Naskh Arabic font, 18px size, line height 1.8 for readability. Include footer navigation with Previous Section and Next Section buttons. Previous button is disabled if on first section, Next button is disabled if on last section.
+
+DESIGN SYSTEM:
+Color palette: Primary emerald #064E3B, secondary sage green #047857, accent amber #B45309, background cream #FFFBF7, text primary dark gray #1F2937, text secondary medium gray #6B7280, borders light gray #E5E7EB. Typography: Headers use Playfair Display 32px bold, section titles use Inter 20px bold, body text uses Noto Naskh Arabic 18px regular for Urdu content, metadata uses Inter 14px regular. Spacing: container max-width 900px, padding 16px on mobile and 24px on desktop, margin between items 12px, line height 1.8 for readability, border radius 8px. Import fonts from Google Fonts.
+
+RESPONSIVE DESIGN:
+Mobile (320px-768px): single column layout, full width containers, 44px minimum touch targets, simplified navigation, stacked buttons. Tablet (768px-1024px): 2-column layout optional, wider containers, balanced spacing. Desktop (1024px+): max-width 900px centered container, full navigation, optimized spacing. Use CSS media queries for responsive breakpoints.
+
+NAVIGATION FLOW:
+Home Page → (click chapter) → Sections Page → (click section) → Reader Page. Back buttons return to previous page. Previous/Next buttons navigate between sections within reader. All navigation uses browser history so back button works correctly.
+
+PROJECT FILE STRUCTURE:
+Create the following structure: index.js (Express server), package.json, public/index.html (home page), public/chapter.html (sections page), public/reader.html (reader page), public/css/style.css (global styles), public/css/home.css (home page styles), public/css/chapter.css (sections page styles), public/css/reader.css (reader page styles), public/js/app.js (main app logic), public/js/home.js (home page logic), public/js/chapter.js (sections page logic), public/js/reader.js (reader page logic), public/js/utils.js (utility functions), public/data/sample-book.json (sample data), .replit (Replit configuration).
+
+EXPRESS.JS BACKEND SETUP:
+Create an Express server that serves HTML pages for routes: GET / serves home page, GET /chapter/:id serves sections page, GET /chapter/:id/section/:sectionId serves reader page. Include route GET /api/books that returns the book JSON data. Optionally include POST /api/upload for file uploads. Serve all static files from public directory. Enable CORS if connecting to external APIs. Use port 3000 or environment variable PORT.
+
+RTL TEXT CONFIGURATION:
+Set HTML document with dir="rtl" and lang="ur" attributes. Add meta charset UTF-8 and viewport meta tag. Import Noto Naskh Arabic font from Google Fonts. In CSS, set body direction to rtl, text-align to right, and font-family to 'Noto Naskh Arabic'. Create CSS class .urdu-text with direction rtl, text-align right, font-family 'Noto Naskh Arabic', line-height 1.8, font-size 18px. In JavaScript, set document.documentElement.dir = 'rtl' and document.documentElement.lang = 'ur'. Include function to detect Urdu text using regex pattern /[\u0600-\u06FF]/.
+
+DATA HANDLING:
+Include sample JSON data in public/data/sample-book.json with complete book structure. Load JSON on page load using fetch API. Store current chapter and section in JavaScript variables or localStorage. Allow users to navigate between chapters and sections. Display chapter title on sections page and section title on reader page. Display full content on reader page with proper formatting.
+
+SAMPLE JSON DATA TO INCLUDE:
+{ "chapters": [ { "title": "فضائل الاعمال - حصہ اول", "sections": [ { "title": "دیباچہ", "content": "بسم اللہ الرحمن الرحیم۔ یہ کتاب اعمال کی فضیلتوں کے بارے میں ہے۔ اس میں مختلف نیک کاموں کے فوائد اور ثواب کا ذکر ہے۔" }, { "title": "نماز کی فضیلت", "content": "نماز اسلام کا دوسرا ستون ہے۔ اس کی بہت سی فضیلتیں ہیں۔ جو شخص نماز کو ترک کرتا ہے وہ بہت بڑا گناہ کا مرتکب ہوتا ہے۔" }, { "title": "روزہ کی فضیلت", "content": "روزہ رمضان میں فرض ہے۔ اس کے ذریعے انسان کو بہت سے فوائد ملتے ہیں۔ روزہ دار کے لیے جنت میں خصوصی دروازہ ہے۔" } ] }, { "title": "فضائل الاعمال - حصہ دوم", "sections": [ { "title": "حج کی فضیلت", "content": "حج اسلام کا پانچواں ستون ہے۔ جو شخص حج کرتا ہے اس کے تمام گناہ معاف ہو جاتے ہیں۔" }, { "title": "زکوۃ کی فضیلت", "content": "زکوۃ دینے سے مال میں برکت ہوتی ہے۔ یہ غریبوں کا حق ہے۔" } ] } ] }
+
+OPTIONAL FEATURES TO CONSIDER:
+Font size control with buttons for small/medium/large text sizes. Bookmark functionality to save current reading position. Dark mode toggle for reading comfort. Search functionality to find chapters or sections. Table of contents page. Reading progress indicator showing current position. Copy text functionality for selected content. Share functionality for sections. Download as PDF option.
+
+ACCESSIBILITY REQUIREMENTS:
+Use semantic HTML elements (header, nav, main, footer, article, section). Include ARIA labels for navigation elements and buttons. Ensure keyboard navigation works for all interactive elements. Maintain color contrast ratios of at least 4.5:1 for text. Include visible focus indicators for keyboard navigation. Add alt text for any images. Ensure screen reader compatibility. Test with keyboard-only navigation.
+
+PERFORMANCE OPTIMIZATION:
+Minimize CSS and JavaScript files. Lazy load images if any are used. Cache static assets. Optimize font loading by specifying font-display: swap. Use efficient selectors in CSS. Avoid inline styles. Minimize DOM manipulation in JavaScript. Use event delegation for dynamic elements.
+
+TESTING REQUIREMENTS:
+Test that home page displays all chapters correctly. Test that clicking a chapter navigates to sections page with correct chapter data. Test that sections page displays all sections for selected chapter. Test that clicking a section navigates to reader page with correct section data. Test that reader page displays full section content correctly. Test that back buttons work on all pages and return to correct page. Test that Previous/Next buttons work in reader and are disabled appropriately. Test that RTL text displays correctly and is right-aligned. Test that Urdu characters render correctly without corruption. Test responsive design on mobile (320px), tablet (768px), and desktop (1024px) sizes. Test on Chrome, Firefox, Safari, and Edge browsers. Test keyboard navigation works. Test that no console errors appear. Test loading performance.
+
+DEPLOYMENT AND SHARING:
+The application will run on Replit. Create .replit file with run command. Include package.json with all dependencies. After creation, the app will have a public URL that can be shared. Ensure environment variables are set if needed (NODE_ENV=production, PORT=3000).
+
+IMPORTANT REQUIREMENTS:
+Keep the UI minimal and clean - no complex animations or unnecessary components. Focus on readability - use large font sizes and good line spacing. Implement full RTL support for all Urdu text - this is critical. Ensure navigation is intuitive and works smoothly. Do not use external UI frameworks unless necessary - vanilla CSS is preferred. Make sure the application works with JSON from the Urdu Book JSON Generator. Include sample data so the app works immediately on load. Test thoroughly before considering complete.
+
+DELIVERABLES:
+A complete, working Replit project with all files and folders created. Express.js server running on port 3000. Three fully functional pages (Home, Sections, Reader) with proper navigation. Full RTL support for Urdu text throughout the application. Responsive design working on all device sizes. Sample JSON data included and working. Clean, minimal UI with professional design. All code properly organized and commented. Application ready to use with sample data or custom JSON files.
+
+Build this complete application now with all the specifications above. Start by creating the project structure, then implement the backend server, then create each HTML page with proper styling, then implement the JavaScript logic for navigation and data handling. Make sure everything works together seamlessly.
